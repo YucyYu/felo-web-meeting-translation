@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web会議のリアルタイム翻訳｜ボット不要で安全な多言語会議ツール — Felo字幕</title>
+    <meta name="description" content="Web会議でボット不要のリアルタイム翻訳。Teams・Zoom・Webex対応、43言語の音声認識・40言語の翻訳字幕を安全に表示。医療機器・金融・コンサルなどセキュリティ要件の厳しい業界で導入実績あり。">
+    <meta property="og:title" content="Web会議のリアルタイム翻訳 — ボット不要で安全｜Felo字幕">
+    <meta property="og:description" content="会議にボットを参加させずにリアルタイム翻訳を実現。Teams・Zoom・Webex対応、40言語以上。セキュリティポリシーの厳しい企業でも安心して導入できます。">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://subtitles.felo.me/ja/solutions/web-meeting-translation">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- JSON-LD: SoftwareApplication -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Felo字幕",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows, macOS",
+        "offers": {
+            "@type": "Offer",
+            "url": "https://subtitles.felo.me/ja/pricing"
+        },
+        "description": "ボット不要のリアルタイム翻訳字幕ツール。Web会議でセキュリティを保ちながら40言語以上の翻訳を実現。",
+        "url": "https://subtitles.felo.me/ja"
+    }
+    </script>
+
+    <!-- JSON-LD: Organization -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Sparticle Inc.",
+        "url": "https://sparticle.com",
+        "foundingDate": "2019",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Tokyo",
+            "addressCountry": "JP"
+        }
+    }
+    </script>
+
+    <!-- JSON-LD: FAQPage -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "ボット不要とはどういう意味ですか？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "一般的な会議翻訳ツールは会議にボットアカウントを参加させて音声を取得しますが、Felo字幕はデスクトップアプリがOSレベルでシステム音声を直接キャプチャするため、ボットの参加が一切不要です。会議参加者に通知が表示されることもありません。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Teams・Zoom・Webexすべてに対応していますか？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "はい。Felo字幕はプラットフォームに依存せず、OSレベルで音声をキャプチャするため、Microsoft Teams、Zoom、Webex、Google Meetなど主要なWeb会議ツールすべてに対応しています。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "セキュリティポリシーが厳しい企業でも導入できますか？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "はい。ボットが会議に参加しないため、セキュリティポリシーで外部ボットの参加を禁止している企業でも問題なく利用できます。医療機器メーカー、金融機関、コンサルティングファームなど、機密性の高い会議が多い業界で導入いただいています。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "翻訳の精度はどの程度ですか？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "独自のAI最適化技術により、高精度な翻訳を実現しています。さらに専門用語辞書機能で、医療・金融・製造など業界固有の用語にも対応可能です。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "料金体系を教えてください。",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Personal、Business、Enterpriseの3プランがあります。すべてのプランでリアルタイム翻訳・文字起こし・議事録機能をご利用いただけます。料金の詳細は https://subtitles.felo.me/ja/pricing をご覧ください。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "macOSでも利用できますか？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "はい。macOSではChrome拡張機能をご利用いただけます。WindowsではデスクトップアプリとChrome拡張機能の両方に対応しています。"
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-color: #3B82F6;
+            --primary-dark: #2563EB;
+            --primary-light: #60A5FA;
+            --primary-lighter: #93C5FD;
+            --primary-bg: #EFF6FF;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --text-light: #F9FAFB;
+            --bg-light: #FFFFFF;
+            --bg-gray: #F3F4F6;
+            --bg-blue: #EFF6FF;
+            --border-color: #E5E7EB;
+            --danger: #EF4444;
+            --danger-bg: #FEF2F2;
+            --success: #10B981;
+            --success-bg: #ECFDF5;
+            --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        /* ========== Navigation ========== */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000; padding: 0.875rem 0;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .nav-logo {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            text-decoration: none; color: var(--text-dark);
+        }
+        .nav-logo img { height: 28px; width: auto; }
+        .nav-logo-text { font-size: 1.1rem; font-weight: 700; }
+        .nav-links { display: flex; gap: 1.75rem; list-style: none; align-items: center; }
+        .nav-links a { color: var(--text-gray); text-decoration: none; font-weight: 500; font-size: 0.925rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary-color); }
+        .nav-buttons { display: flex; gap: 0.75rem; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 0.625rem 1.5rem; border-radius: 8px; font-weight: 600;
+            font-size: 0.925rem; text-decoration: none; transition: all 0.3s;
+            border: none; cursor: pointer; gap: 0.5rem;
+        }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .btn-secondary { background: transparent; color: var(--primary-color); border: 1.5px solid var(--primary-color); }
+        .btn-secondary:hover { background: var(--primary-bg); }
+        .btn-white { background: white; color: var(--primary-dark); font-weight: 700; }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .btn-outline-white { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.5); }
+        .btn-outline-white:hover { background: rgba(255,255,255,0.1); border-color: white; }
+        .btn-lg { padding: 0.875rem 2rem; font-size: 1rem; border-radius: 10px; }
+
+        /* ========== Hero ========== */
+        .hero {
+            margin-top: 60px;
+            background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 50%, #1a1a2e 100%);
+            position: relative; overflow: hidden;
+            padding: 6rem 0 5rem;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -30%; left: -10%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(96,165,250,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero .container { position: relative; z-index: 1; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3);
+            border-radius: 50px; padding: 0.375rem 1rem; font-size: 0.8rem;
+            color: var(--primary-lighter); font-weight: 500; margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: 2.5rem; font-weight: 800; color: white;
+            line-height: 1.35; margin-bottom: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 span { color: var(--primary-light); }
+        .hero-sub {
+            font-size: 1.1rem; color: rgba(255,255,255,0.7);
+            line-height: 1.8; margin-bottom: 2rem;
+        }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+        .hero-stats { display: flex; gap: 2.5rem; }
+        .hero-stat { text-align: left; }
+        .hero-stat-num { font-size: 1.75rem; font-weight: 800; color: white; }
+        .hero-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 0.25rem; }
+
+        /* Hero Visual: Architecture Diagram */
+        .hero-visual {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px; padding: 2rem;
+        }
+        .arch-compare { display: flex; flex-direction: column; gap: 1.5rem; }
+        .arch-box {
+            border-radius: 12px; padding: 1.25rem 1.5rem;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .arch-bad {
+            background: rgba(239,68,68,0.08);
+            border: 1px solid rgba(239,68,68,0.2);
+        }
+        .arch-good {
+            background: rgba(16,185,129,0.08);
+            border: 1px solid rgba(16,185,129,0.2);
+        }
+        .arch-icon { font-size: 2rem; flex-shrink: 0; }
+        .arch-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+        .arch-bad .arch-label { color: #F87171; }
+        .arch-good .arch-label { color: #34D399; }
+        .arch-flow {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 0.85rem; color: rgba(255,255,255,0.7);
+            flex-wrap: wrap;
+        }
+        .arch-flow .node {
+            background: rgba(255,255,255,0.08); border-radius: 6px;
+            padding: 0.25rem 0.6rem; font-size: 0.8rem; white-space: nowrap;
+        }
+        .arch-flow .arrow { color: rgba(255,255,255,0.3); }
+        .arch-flow .node-warn { background: rgba(239,68,68,0.15); color: #FCA5A5; }
+        .arch-flow .node-ok { background: rgba(16,185,129,0.15); color: #6EE7B7; }
+        .arch-vs {
+            text-align: center; color: rgba(255,255,255,0.3);
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+        }
+
+        /* ========== Section Basics ========== */
+        .section { padding: 5rem 0; }
+        .section-gray { background: var(--bg-gray); }
+        .section-blue { background: var(--bg-blue); }
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-eyebrow {
+            display: inline-block; font-size: 0.8rem; font-weight: 600;
+            color: var(--primary-color); text-transform: uppercase;
+            letter-spacing: 0.08em; margin-bottom: 0.75rem;
+        }
+        .section-header h2 {
+            font-size: 2rem; font-weight: 800; color: var(--text-dark);
+            line-height: 1.4; letter-spacing: -0.01em;
+        }
+        .section-header p {
+            font-size: 1.05rem; color: var(--text-gray);
+            max-width: 700px; margin: 1rem auto 0;
+        }
+
+        /* ========== Pain Cards ========== */
+        .pain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .pain-card {
+            background: white; border-radius: 12px; padding: 2rem 1.5rem;
+            text-align: center; box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .pain-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .pain-icon {
+            width: 56px; height: 56px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.25rem; font-size: 1.5rem;
+        }
+        .pain-icon-red { background: var(--danger-bg); }
+        .pain-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .pain-card p { font-size: 0.875rem; color: var(--text-gray); line-height: 1.65; }
+
+        /* ========== Feature Rows ========== */
+        .feature-row {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+            align-items: center; margin-bottom: 4rem;
+        }
+        .feature-row:last-child { margin-bottom: 0; }
+        .feature-row.reverse { direction: rtl; }
+        .feature-row.reverse > * { direction: ltr; }
+        .feature-row h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .feature-row p { color: var(--text-gray); margin-bottom: 1.25rem; line-height: 1.8; }
+        .feature-checks { list-style: none; }
+        .feature-checks li {
+            padding: 0.4rem 0; display: flex; align-items: flex-start; gap: 0.6rem;
+            font-size: 0.925rem;
+        }
+        .feature-checks .check {
+            color: var(--success); font-weight: 700; flex-shrink: 0; margin-top: 2px;
+        }
+        .feature-visual {
+            background: var(--bg-gray); border-radius: 16px; padding: 2.5rem;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 300px; position: relative; overflow: hidden;
+        }
+
+        /* Compare Table */
+        .compare-table-wrap {
+            width: 100%;
+        }
+        .compare-table {
+            width: 100%; border-collapse: collapse; font-size: 0.9rem;
+        }
+        .compare-table th {
+            padding: 0.75rem 1rem; text-align: left; font-weight: 600;
+            border-bottom: 2px solid var(--border-color); font-size: 0.8rem;
+            color: var(--text-gray); text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .compare-table td {
+            padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);
+        }
+        .compare-table tr:last-child td { border-bottom: none; }
+        .compare-table .tag-yes {
+            display: inline-flex; align-items: center; gap: 0.25rem;
+            color: var(--success); font-weight: 600;
+        }
+        .compare-table .tag-no {
+            display: inline-flex; align-items: center; gap: 0.25rem;
+            color: var(--danger); font-weight: 600;
+        }
+        .compare-table .col-felo { background: var(--primary-bg); }
+        .compare-table th.col-felo { color: var(--primary-dark); font-weight: 700; }
+
+        /* ========== Platform Cards ========== */
+        .platform-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .platform-card {
+            background: white; border-radius: 12px; padding: 2rem 1.5rem;
+            text-align: center; border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        .platform-card:hover { border-color: var(--primary-light); box-shadow: var(--shadow-md); }
+        .platform-icon {
+            width: 64px; height: 64px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.25rem; font-size: 1.75rem;
+            background: var(--bg-gray);
+        }
+        .platform-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .platform-card .platform-kw { font-size: 0.8rem; color: var(--text-gray); margin-bottom: 0.75rem; }
+        .platform-card .platform-status {
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            font-size: 0.8rem; color: var(--success); font-weight: 600;
+        }
+
+        /* ========== Scenario (Industry) ========== */
+        .scenario-card {
+            background: white; border-radius: 16px; overflow: hidden;
+            box-shadow: var(--shadow-md); border: 1px solid var(--border-color);
+        }
+        .scenario-header {
+            background: linear-gradient(135deg, #1E3A5F, #0F172A);
+            padding: 2.5rem 3rem; color: white;
+        }
+        .scenario-header h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .scenario-header p { color: rgba(255,255,255,0.7); font-size: 0.95rem; }
+        .scenario-body { padding: 2.5rem 3rem; }
+        .scenario-steps { list-style: none; counter-reset: step; }
+        .scenario-steps li {
+            counter-increment: step; padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex; gap: 1rem; align-items: flex-start;
+        }
+        .scenario-steps li:last-child { border-bottom: none; }
+        .scenario-steps li::before {
+            content: counter(step);
+            width: 32px; height: 32px; border-radius: 50%;
+            background: var(--primary-bg); color: var(--primary-color);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+        }
+        .scenario-step-content h4 { font-weight: 600; margin-bottom: 0.25rem; }
+        .scenario-step-content p { font-size: 0.9rem; color: var(--text-gray); }
+        .scenario-roi {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+            margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);
+        }
+        .roi-item { text-align: center; }
+        .roi-num { font-size: 2rem; font-weight: 800; color: var(--primary-color); }
+        .roi-label { font-size: 0.85rem; color: var(--text-gray); margin-top: 0.25rem; }
+
+        /* ========== B2B Section ========== */
+        .usecase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .usecase-card {
+            background: white; border-radius: 12px; padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        .usecase-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .usecase-icon {
+            width: 48px; height: 48px; border-radius: 10px;
+            background: var(--primary-bg); display: flex; align-items: center;
+            justify-content: center; font-size: 1.25rem; margin-bottom: 1rem;
+        }
+        .usecase-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .usecase-card p { font-size: 0.875rem; color: var(--text-gray); line-height: 1.7; }
+
+        /* ========== CTA Section ========== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            padding: 5rem 0; text-align: center; position: relative; overflow: hidden;
+        }
+        .cta-section::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .cta-section .container { position: relative; z-index: 1; }
+        .cta-section h2 { font-size: 2rem; font-weight: 800; color: white; margin-bottom: 1rem; }
+        .cta-section p { color: rgba(255,255,255,0.8); font-size: 1.1rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        /* ========== FAQ ========== */
+        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+        .faq-item summary {
+            padding: 1.25rem 0; font-weight: 600; font-size: 1rem;
+            cursor: pointer; list-style: none; display: flex;
+            justify-content: space-between; align-items: center;
+        }
+        .faq-item summary::after { content: '+'; font-size: 1.25rem; color: var(--text-gray); transition: transform 0.3s; }
+        .faq-item[open] summary::after { content: '−'; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-answer { padding: 0 0 1.25rem; color: var(--text-gray); line-height: 1.8; font-size: 0.95rem; }
+
+        /* ========== Footer ========== */
+        .footer { background: #0F172A; color: white; padding: 4rem 2rem 2rem; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-top {
+            display: grid; grid-template-columns: 1fr 2.5fr; gap: 4rem;
+            padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-brand .footer-logo {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            margin-bottom: 1rem; text-decoration: none; color: white;
+        }
+        .footer-brand .footer-logo img { height: 28px; width: auto; }
+        .footer-brand .footer-logo span { font-size: 1.1rem; font-weight: 700; }
+        .footer-tagline { color: rgba(255,255,255,0.55); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+        .footer-social { display: flex; gap: 0.75rem; }
+        .footer-social a {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: rgba(255,255,255,0.08); display: inline-flex;
+            align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.75); transition: all 0.3s;
+            text-decoration: none; font-size: 0.95rem;
+        }
+        .footer-social a:hover { background: var(--primary-color); color: white; }
+        .footer-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+        .footer h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 1.25rem; letter-spacing: 0.02em; }
+        .footer ul { list-style: none; }
+        .footer li { padding: 0.375rem 0; }
+        .footer a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.3s; font-size: 0.9rem; }
+        .footer a:hover { color: white; }
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 2rem; color: rgba(255,255,255,0.4); font-size: 0.825rem;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 968px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .hero h1 { font-size: 2rem; }
+            .pain-grid { grid-template-columns: repeat(2, 1fr); }
+            .platform-grid { grid-template-columns: repeat(2, 1fr); }
+            .feature-row { grid-template-columns: 1fr; gap: 2rem; }
+            .feature-row.reverse { direction: ltr; }
+            .usecase-grid { grid-template-columns: 1fr; }
+            .scenario-roi { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { padding: 4rem 0 3rem; }
+            .hero h1 { font-size: 1.75rem; }
+            .hero-stats { flex-direction: column; gap: 1rem; }
+            .pain-grid { grid-template-columns: 1fr; }
+            .platform-grid { grid-template-columns: 1fr; }
+            .section { padding: 3.5rem 0; }
+            .scenario-header, .scenario-body { padding: 1.5rem; }
+            .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+            .footer-links { grid-template-columns: repeat(2, 1fr); }
+            .footer-bottom { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== Navigation ========== -->
+<nav class="nav">
+    <div class="nav-container">
+        <a href="https://subtitles.felo.me/ja" class="nav-logo">
+            <img src="https://subtitles.felo.me/assets/images/image%206.svg" alt="Felo字幕" width="28" height="28">
+            <span class="nav-logo-text">Felo字幕</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="https://subtitles.felo.me/ja">プロダクト</a></li>
+            <li><a href="https://subtitles.felo.me/ja/pricing">料金</a></li>
+            <li><a href="https://subtitles.felo.me/ja/showcases">導入事例</a></li>
+            <li><a href="https://subtitles.felo.me/ja/blog">ブログ</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="https://subtitles.felo.me/ja#contact" class="btn btn-secondary">お問い合わせ</a>
+            <a href="https://subtitles.felo.me/ja/download" class="btn btn-primary">無料ダウンロード</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ========== Hero ========== -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-grid">
+            <div>
+                <div class="hero-badge">
+                    <span>&#128274;</span> ボット不要のセキュア翻訳
+                </div>
+                <h1>Web会議の<span>リアルタイム翻訳</span><br>ボット不要で安全</h1>
+                <p class="hero-sub">会議にボットを参加させずに、Teams・Zoom・Webexの音声をリアルタイムで翻訳。セキュリティポリシーの厳しい医療機器・金融・コンサル業界でも安心して導入できます。</p>
+                <div class="hero-buttons">
+                    <a href="https://subtitles.felo.me/ja/download" class="btn btn-white btn-lg">無料で試す</a>
+                    <a href="https://subtitles.felo.me/ja#contact" class="btn btn-outline-white btn-lg">デモを予約</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">40+</div>
+                        <div class="hero-stat-label">対応言語</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">1/100</div>
+                        <div class="hero-stat-label">通訳コスト比</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">0</div>
+                        <div class="hero-stat-label">ボット参加</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual" style="background:transparent; border:none; padding:0;">
+                <img src="https://blog.gbase.ai/subtitles/wp-content/uploads/sites/4/2026/12/lp-hero-meeting-translation.png" alt="Web会議でリアルタイム翻訳字幕が表示されているノートPC画面" style="width:100%; border-radius:16px; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Pain Points ========== -->
+<section class="section section-gray" id="pain">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-eyebrow">課題</div>
+            <h2>Web会議の翻訳ツール、こんな課題はありませんか？</h2>
+        </div>
+        <div class="pain-grid">
+            <div class="pain-card">
+                <div class="pain-icon pain-icon-red" style="font-size:1.3rem; color:#EF4444; font-weight:800;">&#10007;</div>
+                <h3>ボットがセキュリティ審査を通らない</h3>
+                <p>社内セキュリティポリシーで外部ボットの会議参加が禁止されている。ISO 27001やISMSの要件を満たせない。</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon pain-icon-red" style="font-size:1.3rem; color:#EF4444; font-weight:800;">!</div>
+                <h3>取引先が録音ボットを拒否</h3>
+                <p>「ボットが参加しています」の通知で取引先が萎縮。特に海外の薬事当局やパートナーとの会議で信頼を損なう。</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon pain-icon-red" style="font-size:1.3rem; color:#EF4444; font-weight:800;">¥</div>
+                <h3>通訳コストが膨大</h3>
+                <p>専門通訳は1時間3万円以上。海外拠点との定例や学会で年間数百万円の通訳費用が発生。</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon pain-icon-red" style="font-size:1.3rem; color:#EF4444; font-weight:800;">&#9201;</div>
+                <h3>議事録作成に毎回2〜3時間</h3>
+                <p>多言語会議後の議事録は手動で書き起こし。話者の発言が曖昧なまま記録され、共有が遅れる。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Solution: Bot-Free Architecture ========== -->
+<section class="section" id="solution">
+    <div class="container">
+        <div class="feature-row">
+            <div>
+                <div class="section-eyebrow">ソリューション</div>
+                <h3>ボット不要 — OSレベルの音声キャプチャ</h3>
+                <p>Felo字幕はデスクトップアプリがOSのシステム音声を直接キャプチャします。会議にボットアカウントを参加させる必要がなく、参加者に「録音されている」と通知されることもありません。</p>
+                <ul class="feature-checks">
+                    <li><span class="check">&#10003;</span> 会議プラットフォームに依存しない汎用的なアーキテクチャ</li>
+                    <li><span class="check">&#10003;</span> ボット参加の承認フロー不要 — IT部門の負荷ゼロ</li>
+                    <li><span class="check">&#10003;</span> ISMS・ISO 27001準拠のセキュリティポリシーと整合</li>
+                    <li><span class="check">&#10003;</span> 取引先や海外当局との会議でも違和感なく利用可能</li>
+                </ul>
+            </div>
+            <div class="feature-visual" style="padding:1.5rem; display:flex; flex-direction:column; gap:1.5rem;">
+                <img src="https://blog.gbase.ai/subtitles/wp-content/uploads/sites/4/2026/12/lp-architecture-comparison.png" alt="ボット型とOS音声キャプチャ型の仕組み比較" style="width:100%; border-radius:12px;">
+                <div class="compare-table-wrap">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th style="width:40%">機能</th>
+                                <th class="col-felo" style="width:30%">Felo字幕</th>
+                                <th style="width:30%">他社ツール</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ボット不要</td>
+                                <td class="col-felo"><span class="tag-yes">&#9679; 対応</span></td>
+                                <td><span class="tag-no">&#10005; 必要</span></td>
+                            </tr>
+                            <tr>
+                                <td>出力言語数</td>
+                                <td class="col-felo"><strong>40+</strong></td>
+                                <td>40〜42</td>
+                            </tr>
+                            <tr>
+                                <td>専門用語辞書</td>
+                                <td class="col-felo"><span class="tag-yes">&#9679; カスタム可</span></td>
+                                <td><span class="tag-no">&#10005; なし</span></td>
+                            </tr>
+                            <tr>
+                                <td>翻訳精度</td>
+                                <td class="col-felo"><strong>独自AI最適化</strong></td>
+                                <td>単一エンジン</td>
+                            </tr>
+                            <tr>
+                                <td>月額料金</td>
+                                <td class="col-felo"><a href="https://subtitles.felo.me/ja/pricing" style="color:var(--primary-color); font-weight:700; text-decoration:none;">料金プランを見る →</a></td>
+                                <td>$14.99〜</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-row reverse">
+            <div>
+                <div class="section-eyebrow">精度</div>
+                <h3>専門用語辞書 — 業界特化の高精度翻訳</h3>
+                <p>薬事・医療・金融・製造など業界固有の専門用語を辞書登録することで、汎用翻訳では実現できない高精度な翻訳を実現。音声認識辞書と翻訳辞書の2層構成で、「聞き取り」と「訳出」の両方を最適化します。</p>
+                <ul class="feature-checks">
+                    <li><span class="check">&#10003;</span> 音声認識辞書 — 専門用語の聞き取り精度を向上</li>
+                    <li><span class="check">&#10003;</span> 翻訳辞書 — 業界固有の訳語を指定可能</li>
+                    <li><span class="check">&#10003;</span> チーム共有 — 登録した辞書をチーム全体で共有</li>
+                    <li><span class="check">&#10003;</span> 独自AI最適化 — リアルタイムで翻訳品質を自動向上</li>
+                </ul>
+            </div>
+            <div class="feature-visual" style="padding:0; background:transparent;">
+                <img src="https://blog.gbase.ai/subtitles/wp-content/uploads/sites/4/2026/12/lp-medical-dictionary.png" alt="医療専門用語の翻訳辞書を確認する医療従事者" style="width:100%; border-radius:16px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Platform Support ========== -->
+<section class="section section-gray" id="platforms">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-eyebrow">プラットフォーム対応</div>
+            <h2>Teams・Zoom・Webex — すべてのWeb会議に対応</h2>
+            <p>プラットフォームに依存しないOSレベルの音声キャプチャだから、お使いのWeb会議ツールをそのまま利用できます。</p>
+        </div>
+        <div class="platform-grid">
+            <div class="platform-card">
+                <div class="platform-icon" style="font-size:0.85rem; font-weight:800; color:#5B5FC7;">Teams</div>
+                <h3>Microsoft Teams</h3>
+                <p class="platform-kw">Teams翻訳・リアルタイム</p>
+                <div class="platform-status">&#9679; ボット不要で対応</div>
+            </div>
+            <div class="platform-card">
+                <div class="platform-icon" style="font-size:0.85rem; font-weight:800; color:#2D8CFF;">Zoom</div>
+                <h3>Zoom</h3>
+                <p class="platform-kw">Zoomリアルタイム翻訳</p>
+                <div class="platform-status">&#9679; ボット不要で対応</div>
+            </div>
+            <div class="platform-card">
+                <div class="platform-icon" style="font-size:0.85rem; font-weight:800; color:#07C160;">Webex</div>
+                <h3>Webex</h3>
+                <p class="platform-kw">Webexリアルタイム翻訳</p>
+                <div class="platform-status">&#9679; ボット不要で対応</div>
+            </div>
+            <div class="platform-card">
+                <div class="platform-icon" style="font-size:0.85rem; font-weight:800; color:#00897B;">Meet</div>
+                <h3>Google Meet</h3>
+                <p class="platform-kw">Google Meet翻訳</p>
+                <div class="platform-status">&#9679; ボット不要で対応</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Industry Scenario: Medical Device ========== -->
+<section class="section" id="scenario">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-eyebrow">導入シナリオ</div>
+            <h2>医療機器メーカーの海外薬事会議で活躍</h2>
+            <p>ISMS・ISO 13485を取得している医療機器メーカーでは、会議への外部ボット参加が社内セキュリティ審査で認められないケースが多くあります。</p>
+        </div>
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <h3>医療機器メーカー × 海外薬事申請の定例会議</h3>
+                <p>FDA・CE認証に関わる機密性の高い会議を、通訳なしでスムーズに遂行</p>
+            </div>
+            <div class="scenario-body">
+                <ol class="scenario-steps">
+                    <li>
+                        <div class="scenario-step-content">
+                            <h4>Felo字幕をPCにインストール（初回のみ）</h4>
+                            <p>IT部門のボット承認フロー不要。個人PCへのインストールだけで完了。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="scenario-step-content">
+                            <h4>薬事用語を専門辞書に登録</h4>
+                            <p>「510(k)」「GMP」「PMDA」「有害事象」「治験」など、業界用語を翻訳辞書に事前登録して精度向上。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="scenario-step-content">
+                            <h4>Teams/Zoomで海外代理店と会議開始</h4>
+                            <p>会議はいつも通り開始。Felo字幕がバックグラウンドで自動的に音声をキャプチャし、リアルタイム翻訳字幕を表示。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="scenario-step-content">
+                            <h4>会議後：自動生成された議事録をエクスポート</h4>
+                            <p>話者識別付きのトランスクリプトと翻訳をTXT/SRT/PDFで出力。薬事申請の記録としても活用可能。</p>
+                        </div>
+                    </li>
+                </ol>
+                <div class="scenario-roi">
+                    <div class="roi-item">
+                        <div class="roi-num">1/100</div>
+                        <div class="roi-label">通訳費用と比較したコスト</div>
+                    </div>
+                    <div class="roi-item">
+                        <div class="roi-num">0分</div>
+                        <div class="roi-label">IT部門の承認待ち時間</div>
+                    </div>
+                    <div class="roi-item">
+                        <div class="roi-num">90%</div>
+                        <div class="roi-label">議事録作成時間の削減</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== B2B Use Cases ========== -->
+<section class="section section-gray" id="usecases">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-eyebrow">活用シーン</div>
+            <h2>B2B商談・英語会議でのリアルタイム翻訳</h2>
+            <p>医療機器以外にも、セキュリティ要件の厳しい多くの業界で活用されています。</p>
+        </div>
+        <div class="usecase-grid">
+            <div class="usecase-card">
+                <div class="usecase-icon" style="font-size:0.8rem; font-weight:800; color:var(--primary-dark);">Advisory</div>
+                <h3>コンサル・監査法人</h3>
+                <p>クライアントとの機密性の高い商談で、ボットを参加させずに多言語コミュニケーションを実現。監査法人のグローバルミーティングにも対応。</p>
+            </div>
+            <div class="usecase-card">
+                <div class="usecase-icon" style="font-size:0.8rem; font-weight:800; color:var(--primary-dark);">Finance</div>
+                <h3>金融機関</h3>
+                <p>コンプライアンス要件の厳しい金融業界。外部ツールのボット参加が情報セキュリティ審査で却下される環境でも、安全に翻訳を利用できます。</p>
+            </div>
+            <div class="usecase-card">
+                <div class="usecase-icon" style="font-size:0.8rem; font-weight:800; color:var(--primary-dark);">MFG</div>
+                <h3>製造業・海外展開企業</h3>
+                <p>海外拠点・代理店との定例ミーティング、調達交渉、品質管理会議での多言語対応。年間の通訳コストを大幅に削減。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Middle CTA ========== -->
+<section class="cta-section">
+    <div class="container">
+        <h2>まずは無料でお試しください</h2>
+        <p>アカウント登録不要、ダウンロードしてすぐにリアルタイム翻訳を体験できます。</p>
+        <div class="cta-buttons">
+            <a href="https://subtitles.felo.me/ja/download" class="btn btn-white btn-lg">無料ダウンロード</a>
+            <a href="https://subtitles.felo.me/ja#contact" class="btn btn-outline-white btn-lg">デモ・相談を予約</a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="section" id="faq">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-eyebrow">FAQ</div>
+            <h2>よくあるご質問</h2>
+        </div>
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>ボット不要とはどういう意味ですか？</summary>
+                <div class="faq-answer">一般的な会議翻訳ツールは会議にボットアカウントを参加させて音声を取得しますが、Felo字幕はデスクトップアプリがOSレベルでシステム音声を直接キャプチャするため、ボットの参加が一切不要です。会議参加者に通知が表示されることもありません。</div>
+            </details>
+            <details class="faq-item">
+                <summary>Teams・Zoom・Webexすべてに対応していますか？</summary>
+                <div class="faq-answer">はい。Felo字幕はプラットフォームに依存せず、OSレベルで音声をキャプチャするため、Microsoft Teams、Zoom、Webex、Google Meetなど主要なWeb会議ツールすべてに対応しています。</div>
+            </details>
+            <details class="faq-item">
+                <summary>セキュリティポリシーが厳しい企業でも導入できますか？</summary>
+                <div class="faq-answer">はい。ボットが会議に参加しないため、セキュリティポリシーで外部ボットの参加を禁止している企業でも問題なく利用できます。医療機器メーカー、金融機関、コンサルティングファームなど、機密性の高い会議が多い業界で導入いただいています。</div>
+            </details>
+            <details class="faq-item">
+                <summary>翻訳の精度はどの程度ですか？</summary>
+                <div class="faq-answer">独自のAI最適化技術により、高精度な翻訳を実現しています。さらに専門用語辞書機能で、医療・金融・製造など業界固有の用語を登録でき、汎用翻訳では対応しきれない業界特化の翻訳精度を確保できます。</div>
+            </details>
+            <details class="faq-item">
+                <summary>料金体系を教えてください。</summary>
+                <div class="faq-answer">Personal、Business、Enterpriseの3プランがあります。すべてのプランでリアルタイム翻訳・文字起こし・議事録機能をご利用いただけます。プロの通訳（1時間3万円〜）と比較すると、約1/100のコストで多言語会議を実現できます。<a href="https://subtitles.felo.me/ja/pricing">料金の詳細はこちら</a></div>
+            </details>
+            <details class="faq-item">
+                <summary>macOSでも利用できますか？</summary>
+                <div class="faq-answer">はい。macOSではChrome拡張機能をご利用いただけます。WindowsではデスクトップアプリとChrome拡張機能の両方に対応しています。</div>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Bottom CTA ========== -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Web会議のリアルタイム翻訳を、安全に。</h2>
+        <p>ボット不要のFelo字幕で、セキュリティを保ちながら言語の壁を越えましょう。</p>
+        <div class="cta-buttons">
+            <a href="https://subtitles.felo.me/ja/download" class="btn btn-white btn-lg">無料ダウンロード</a>
+            <a href="https://subtitles.felo.me/ja#contact" class="btn btn-outline-white btn-lg">お問い合わせ</a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="https://subtitles.felo.me/ja" class="footer-logo">
+                    <img src="https://subtitles.felo.me/assets/images/image%206.svg" alt="" width="28" height="28">
+                    <span>Felo字幕</span>
+                </a>
+                <p class="footer-tagline">ボット不要のリアルタイム翻訳字幕で、言語の壁をなくす。40言語以上対応、Teams・Zoom・Webex・Google Meetで利用可能。</p>
+                <div class="footer-social">
+                    <a href="https://x.com/pafelo_jp" aria-label="X (Twitter)">&#120143;</a>
+                    <a href="https://www.youtube.com/@pafelo" aria-label="YouTube">&#9654;</a>
+                    <a href="https://note.com/pafelo" aria-label="Note">N</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>製品</h4>
+                    <ul>
+                        <li><a href="https://subtitles.felo.me/ja">機能一覧</a></li>
+                        <li><a href="https://subtitles.felo.me/ja/pricing">料金</a></li>
+                        <li><a href="https://subtitles.felo.me/ja/showcases">導入事例</a></li>
+                        <li><a href="https://subtitles.felo.me/ja/download">ダウンロード</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>ソリューション</h4>
+                    <ul>
+                        <li><a href="#">Web会議翻訳</a></li>
+                        <li><a href="#">国際カンファレンス</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>その他のプロダクト</h4>
+                    <ul>
+                        <li><a href="https://gbase.ai">GBase <span style="opacity:0.6">(ナレッジ AI)</span></a></li>
+                        <li><a href="https://cs.gbase.ai">GBase Support <span style="opacity:0.6">(CS AI)</span></a></li>
+                        <li><a href="https://onprem.gbase.ai">GBase OnPrem <span style="opacity:0.6">(オンプレ AI)</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>法規</h4>
+                    <ul>
+                        <li><a href="https://subtitles.felo.me/ja/terms">利用規約</a></li>
+                        <li><a href="https://subtitles.felo.me/ja/privacy">プライバシーポリシー</a></li>
+                        <li><a href="https://subtitles.felo.me/ja/security">セキュリティ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Sparticle Inc. All rights reserved.</span>
+        </div>
+    </div>
+</footer>
+
+<!-- ========== JavaScript ========== -->
+<script>
+// Nav shadow on scroll
+window.addEventListener('scroll', function() {
+    var nav = document.querySelector('.nav');
+    if (window.scrollY > 50) {
+        nav.style.boxShadow = '0 2px 12px rgba(0,0,0,0.08)';
+    } else {
+        nav.style.boxShadow = 'none';
+    }
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+        var target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
