@@ -423,6 +423,56 @@
         .usecase-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem; }
         .usecase-card p { font-size: 0.875rem; color: var(--text-gray); line-height: 1.7; }
 
+        /* ========== Case Studies ========== */
+        .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .case-card {
+            background: white; border-radius: 16px; overflow: hidden;
+            border: 1px solid var(--border-color); transition: all 0.3s;
+        }
+        .case-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+        .case-card-header {
+            padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: flex-start;
+            border-bottom: 1px solid var(--border-color); background: var(--bg-gray);
+        }
+        .case-card-header h3 { font-size: 1.1rem; font-weight: 700; }
+        .case-badge {
+            display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem;
+            font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 50px;
+            background: var(--primary-bg); color: var(--primary-dark); white-space: nowrap;
+        }
+        .case-card-body { padding: 2rem; }
+        .case-card-body p { font-size: 0.9rem; color: var(--text-gray); line-height: 1.75; margin-bottom: 1.25rem; }
+        .case-metrics {
+            display: flex; gap: 1.5rem; padding-top: 1.25rem;
+            border-top: 1px solid var(--border-color); flex-wrap: wrap;
+        }
+        .case-metric { text-align: center; flex: 1; min-width: 80px; }
+        .case-metric-num { font-size: 1.5rem; font-weight: 800; color: var(--primary-color); }
+        .case-metric-label { font-size: 0.75rem; color: var(--text-gray); margin-top: 0.2rem; }
+        .case-card-link {
+            display: block; padding: 1rem 2rem; text-align: right; font-size: 0.875rem;
+            font-weight: 600; color: var(--primary-color); text-decoration: none;
+            border-top: 1px solid var(--border-color); transition: background 0.3s;
+        }
+        .case-card-link:hover { background: var(--primary-bg); }
+
+        /* ========== Testimonials ========== */
+        .testimonial-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 900px; margin: 0 auto; }
+        .testimonial-card {
+            background: white; border-radius: 12px; padding: 2rem;
+            border: 1px solid var(--border-color); position: relative;
+        }
+        .testimonial-card::before {
+            content: '\201C'; position: absolute; top: 1rem; left: 1.5rem;
+            font-size: 3rem; color: var(--primary-lighter); font-family: Georgia, serif; line-height: 1;
+        }
+        .testimonial-quote {
+            font-size: 0.95rem; color: var(--text-dark); line-height: 1.8;
+            padding-top: 1.5rem; margin-bottom: 1.25rem; font-style: italic;
+        }
+        .testimonial-author { font-size: 0.8rem; color: var(--text-gray); font-weight: 500; }
+        .testimonial-author strong { color: var(--text-dark); font-weight: 600; }
+
         /* ========== CTA Section ========== */
         .cta-section {
             background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
@@ -497,6 +547,8 @@
             .feature-row { grid-template-columns: 1fr; gap: 2rem; }
             .feature-row.reverse { direction: ltr; }
             .usecase-grid { grid-template-columns: 1fr; }
+            .case-grid { grid-template-columns: 1fr; }
+            .testimonial-grid { grid-template-columns: 1fr; }
             .scenario-roi { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
@@ -772,9 +824,98 @@
                         <div class="roi-label">議事録作成時間の削減</div>
                     </div>
                 </div>
-                <div style="text-align:center; margin-top:2rem;">
-                    <a href="https://subtitles.felo.me/ja/showcases" class="btn btn-secondary">導入事例をもっと見る →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Case Studies ========== -->
+<section class="section section-gray" id="cases">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-eyebrow">導入事例</div>
+            <h2>Web会議・ハイブリッド会議での導入実績</h2>
+            <p>セキュリティと翻訳精度が求められる現場で、実際にご活用いただいています。</p>
+        </div>
+        <div class="case-grid">
+            <div class="case-card">
+                <div class="case-card-header">
+                    <div>
+                        <h3>某大手通信企業</h3>
+                        <span style="font-size:0.8rem; color:var(--text-gray);">通信業 ｜ ハイブリッド会議</span>
+                    </div>
+                    <span class="case-badge">80%コスト削減</span>
                 </div>
+                <div class="case-card-body">
+                    <p><strong>課題：</strong>日中合同カンファレンスで対面とオンラインが混在するハイブリッド形式。従来の通訳者手配では両形式をカバーするコストが膨大に。</p>
+                    <p><strong>解決：</strong>Felo字幕を導入し、対面参加者にはQRコードで自分のデバイスに字幕を配信。オンライン参加者には配信画面に翻訳字幕を表示。双方向の同時通訳を実現。</p>
+                    <div class="case-metrics">
+                        <div class="case-metric">
+                            <div class="case-metric-num">80%</div>
+                            <div class="case-metric-label">通訳コスト削減</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="case-metric-num">2形式</div>
+                            <div class="case-metric-label">対面+オンライン</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="case-metric-num">標準採用</div>
+                            <div class="case-metric-label">社内会議ツール</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://subtitles.felo.me/ja/showcase/telecom" class="case-card-link">詳しく見る →</a>
+            </div>
+            <div class="case-card">
+                <div class="case-card-header">
+                    <div>
+                        <h3>先進医療学会</h3>
+                        <span style="font-size:0.8rem; color:var(--text-gray);">医療・研究 ｜ 国際学会セッション</span>
+                    </div>
+                    <span class="case-badge">専門用語対応</span>
+                </div>
+                <div class="case-card-body">
+                    <p><strong>課題：</strong>疾患名・薬剤名など医療専門用語が多用される国際研究セッション。汎用翻訳ツールでは専門用語の誤訳が頻発し、研究者間のコミュニケーションに支障。</p>
+                    <p><strong>解決：</strong>専門用語辞書機能で医療固有の用語を事前登録。研究会議特有の専門用語が多用される場面でも安定した文字起こしと翻訳精度を実現。</p>
+                    <div class="case-metrics">
+                        <div class="case-metric">
+                            <div class="case-metric-num">高精度</div>
+                            <div class="case-metric-label">医療用語の翻訳</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="case-metric-num">多言語</div>
+                            <div class="case-metric-label">国際参加者対応</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="case-metric-num">高評価</div>
+                            <div class="case-metric-label">参加者満足度</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://subtitles.felo.me/ja/showcase/medical" class="case-card-link">詳しく見る →</a>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:2.5rem;">
+            <a href="https://subtitles.felo.me/ja/showcase" class="btn btn-secondary">すべての導入事例を見る →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Testimonials ========== -->
+<section class="section" id="testimonials">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-eyebrow">お客様の声</div>
+            <h2>導入企業からの評価</h2>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-quote">専門用語が多い研究会議でも、ほぼ正確に文字起こしできるので非常に役立っている。辞書登録のおかげで、疾患名や薬剤名も正しく翻訳される。</div>
+                <div class="testimonial-author"><strong>先進医療学会</strong> ｜ 研究者</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote">ハイブリッド形式のカンファレンスで、対面・オンライン双方の参加者に同時翻訳を届けられるようになった。通訳コストも大幅に削減できている。</div>
+                <div class="testimonial-author"><strong>大手通信企業</strong> ｜ プロジェクト担当者</div>
             </div>
         </div>
     </div>
@@ -933,8 +1074,8 @@
                 <div>
                     <h4>ソリューション</h4>
                     <ul>
-                        <li><a href="#">Web会議翻訳</a></li>
-                        <li><a href="#">国際カンファレンス</a></li>
+                        <li><a href="https://subtitles.felo.me/ja/solutions/web-meeting-translation">Web会議翻訳</a></li>
+                        <li><a href="https://subtitles.felo.me/ja/solutions/international-conference">国際カンファレンス</a></li>
                     </ul>
                 </div>
                 <div>
